@@ -30,7 +30,7 @@ EduBalance_Surabaya/
 
 ## Ringkasan isi data yang disertakan
 
-File hasil cleaning `output/app_data/long_edubalance.csv` pada paket yang diperiksa berisi 6.517 baris dan 12 kolom, mencakup 31 kecamatan, jenjang SD/SMP/MI/MTs, dan rentang Januari 2022–Oktober 2026. Terdapat 710 baris yang ditandai `imputed`. Tidak semua kecamatan memiliki MI/MTs dalam panel, sehingga beberapa sel pada heatmap dapat kosong.
+File aplikasi `output/app_data/long_edubalance.csv` pada paket integrasi ini berisi 6,375 baris dan 7 kolom, mencakup 31 kecamatan, jenjang SD/SMP/MI/MTs, dan rentang January 2022–October 2026. File ini menggunakan observasi aktual hasil pipeline revisi; nilai imputasi tidak ditambahkan ke dataset aplikasi. Tidak semua kecamatan memiliki MI/MTs, sehingga beberapa sel pada heatmap dapat kosong.
 
 Rasio selalu dihitung sebagai `murid / guru`. Rasio gabungan dihitung dari `total murid / total guru`, bukan rata-rata rasio tiap jenjang.
 
@@ -40,8 +40,8 @@ Aplikasi memiliki navigasi lima halaman:
 
 - **Dashboard:** KPI sekolah/murid/guru/rasio, tren bulanan, 10 kecamatan dengan rasio tertinggi, dan peta choropleth.
 - **Analisis:** EDA, tren indikator, ranking, boxplot, heatmap kecamatan × jenjang, scatter murid-guru, tabel per kecamatan, dan peta.
-- **Clustering:** membaca label K-Means, jumlah cluster, scatter PCA bila tersedia, profil indikator dan daftar anggota cluster.
-- **Prediksi:** membaca hasil aktual-prediksi, pilihan kecamatan/jenjang/model, serta metrik evaluasi bila disediakan.
+- **Clustering:** membaca hasil terpilih Agglomerative Ward dan pembanding K-Means, evaluasi clustering, scatter PCA, profil indikator, dan daftar anggota cluster.
+- **Prediksi:** membaca hasil test Linear Regression, Random Forest, dan XGBoost; pilihan kecamatan/jenjang/model/horizon; metrik evaluasi; serta forecast enam bulan ke depan.
 - **Tentang:** tujuan, sumber data/peta, definisi rasio, dan keterbatasan.
 
 Filter global (kecuali halaman Tentang) adalah jenjang, rentang periode, dan kecamatan. Filter diterapkan secara konsisten ke tabel, grafik, dan peta.
@@ -67,3 +67,10 @@ Setelah output dari anggota pemodelan tersedia, letakkan file pada folder yang s
 ## Catatan penggunaan sumber
 
 Sumber dataset mentah berasal dari Satu Data Surabaya / Dinas Pendidikan Kota Surabaya. Sebelum repository dijadikan publik, pastikan lisensi/ketentuan redistribusi dataset dan geometri wilayah mengizinkan file tersebut dipublikasikan. Untuk sumber peta, cantumkan layer BIG; untuk basemap, pertahankan atribusi OpenStreetMap.
+
+
+## Pembaruan integrasi model
+
+Notebook pemodelan terbaru tersedia di `notebooks/EduBalance_Surabaya_FINAL_QA.ipynb`. Output eksperimen lengkap disimpan di `output/modeling/`. File adapter untuk aplikasi tersedia di `output/app_data/`, `output/clustering/`, dan `output/predictions/`.
+
+Model clustering terpilih pada output ini adalah Agglomerative Ward (K=3), dengan K-Means sebagai pembanding. Model prediktif yang ditampilkan adalah Linear Regression, Random Forest, dan XGBoost. Forecast disediakan untuk enam bulan setelah Oktober 2026.

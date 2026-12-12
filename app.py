@@ -29,6 +29,8 @@ CLUSTER_PATH = APP_ROOT / "output" / "clustering" / "hasil_clustering.csv"
 CLUSTER_METRIC_PATH = APP_ROOT / "output" / "clustering" / "evaluasi_clustering.csv"
 PREDICTION_PATH = APP_ROOT / "output" / "predictions" / "hasil_prediksi.csv"
 PREDICTION_METRIC_PATH = APP_ROOT / "output" / "predictions" / "evaluasi_model.csv"
+FUTURE_FORECAST_PATH = APP_ROOT / "output" / "predictions" / "forecast_nov2026_apr2027.csv"
+FORECAST_SUMMARY_PATH = APP_ROOT / "output" / "predictions" / "ringkasan_forecast_per_jenjang.csv"
 
 JENJANG_ORDER = ["sd", "smp", "mi", "mts"]
 JENJANG_LABEL = {"sd": "SD", "smp": "SMP", "mi": "MI", "mts": "MTs"}
@@ -814,9 +816,8 @@ def render_clustering(filtered: pd.DataFrame) -> None:
         st.image(
             str(PCA_IMAGE_PATH),
             caption=(
-                "Hasil clustering K-Means: posisi kecamatan "
-                "pada PCA 2D, pusat cluster terstandardisasi, "
-                "dan distribusi rasio gabungan per cluster."
+                "Perbandingan hasil K-Means dan Agglomerative Ward "
+                "pada proyeksi PCA dua dimensi."
             ),
             use_container_width=True,
         )
@@ -984,7 +985,7 @@ def render_clustering(filtered: pd.DataFrame) -> None:
 
     elif cluster_metrics is not None:
 
-        st.subheader("Evaluasi Model K-Means")
+        st.subheader("Evaluasi Model Clustering")
 
         st.dataframe(
             cluster_metrics,
@@ -1039,7 +1040,7 @@ def render_prediction(filtered: pd.DataFrame) -> None:
         st.warning("Tidak ada kecamatan pada file prediksi yang sesuai dengan filter aplikasi.")
         return
 
-    p1, p2, p3 = st.columns(3)
+    p1, p2, p3, p4 = st.columns(4)
     with p1:
         district = st.selectbox("Kecamatan prediksi", available_districts)
     with p2:
@@ -1048,6 +1049,9 @@ def render_prediction(filtered: pd.DataFrame) -> None:
     with p3:
         model_options = sorted(prediction_data["model"].dropna().astype(str).unique()) if "model" in prediction_data.columns else ["Semua model"]
         model = st.selectbox("Model", model_options)
+    with p4:
+        horizon_options = sorted(pd.to_numeric(prediction_data["horizon"], errors="coerce").dropna().astype(int).unique()) if "horizon" in prediction_data.columns else []
+        horizon = st.selectbox("Horizon (bulan)", horizon_options) if horizon_options else None
 
     if level is None:
         st.warning("Tidak ada jenjang pada file prediksi yang sesuai dengan filter.")
@@ -1059,6 +1063,8 @@ def render_prediction(filtered: pd.DataFrame) -> None:
     ].copy()
     if "model" in selected_prediction.columns and model != "Semua model":
         selected_prediction = selected_prediction[selected_prediction["model"].astype(str) == model]
+    if horizon is not None and "horizon" in selected_prediction.columns:
+        selected_prediction = selected_prediction[pd.to_numeric(selected_prediction["horizon"], errors="coerce") == horizon]
     selected_prediction = selected_prediction.dropna(subset=["tanggal_target", predicted_col])
     if selected_prediction.empty:
         st.warning("Tidak ada prediksi untuk pilihan tersebut.")
@@ -1114,6 +1120,57 @@ def render_prediction(filtered: pd.DataFrame) -> None:
         st.subheader("Evaluasi model")
         st.dataframe(evaluation, use_container_width=True, hide_index=True)
 
+    st.subheader("Forecast enam bulan ke depan")
+    future, future_error = safe_read_optional_csv(
+        FUTURE_FORECAST_PATH,
+        {"kecamatan", "jenjang", "tanggal_prediksi", "prediksi_terpilih", "model_terpilih_validation"},
+    )
+    if future_error:
+        st.warning(future_error)
+    elif future is None:
+        st.info("File forecast enam bulan belum tersedia.")
+    else:
+        future = future.copy()
+        future["tanggal_prediksi"] = pd.to_datetime(future["tanggal_prediksi"], errors="coerce")
+        future["jenjang"] = future["jenjang"].astype(str).str.lower().str.strip()
+        future["kecamatan"] = future["kecamatan"].astype(str).str.strip()
+        chosen_future = future[
+            (future["kecamatan"] == district) & (future["jenjang"] == level)
+        ].sort_values("tanggal_prediksi")
+        if not chosen_future.empty:
+            fig_future = px.line(
+                chosen_future,
+                x="tanggal_prediksi",
+                y="prediksi_terpilih",
+                markers=True,
+                color="model_terpilih_validation",
+                hover_data=["horizon_bulan", "rasio_origin"],
+                labels={
+                    "tanggal_prediksi": "Bulan prediksi",
+                    "prediksi_terpilih": "Prediksi rasio murid-guru",
+                    "model_terpilih_validation": "Model terpilih",
+                },
+                title=f"Forecast enam bulan — {district}, {JENJANG_LABEL[level]}",
+            )
+            st.plotly_chart(fig_future, use_container_width=True)
+            st.dataframe(
+                chosen_future[["tanggal_prediksi", "horizon_bulan", "prediksi_terpilih", "model_terpilih_validation"]],
+                use_container_width=True,
+                hide_index=True,
+            )
+        else:
+            st.info("Belum ada forecast untuk kombinasi kecamatan dan jenjang ini.")
+
+        forecast_summary, summary_error = safe_read_optional_csv(
+            FORECAST_SUMMARY_PATH,
+            {"tanggal_prediksi", "jenjang", "rata_prediksi", "jumlah_kecamatan"},
+        )
+        if summary_error:
+            st.warning(summary_error)
+        elif forecast_summary is not None:
+            st.markdown("**Ringkasan forecast per jenjang**")
+            st.dataframe(forecast_summary, use_container_width=True, hide_index=True)
+
 # 9. HALAMAN TENTANG
 def render_about(data: pd.DataFrame | None) -> None:
     st.subheader("Tentang EduBalance Surabaya")
@@ -1128,7 +1185,7 @@ def render_about(data: pd.DataFrame | None) -> None:
     st.write("Rasio murid-guru = jumlah murid dibagi jumlah guru. Rasio gabungan dihitung dari total murid dibagi total guru, bukan rata-rata rasio empat jenjang.")
 
     st.markdown("#### Metode proyek")
-    st.write("EDA untuk memahami pola data; K-Means untuk mengelompokkan kecamatan; Random Forest dan XGBoost untuk menguji prediksi rasio pada periode berikutnya. Aplikasi hanya menampilkan hasil model setelah file hasil eksperimen tersedia.")
+    st.write("EDA untuk memahami pola data; K-Means dan Agglomerative Ward untuk membandingkan pengelompokan kecamatan; Linear Regression, Random Forest, dan XGBoost untuk memprediksi rasio murid-guru hingga enam bulan ke depan. Hasil ditampilkan berdasarkan output eksperimen yang telah dievaluasi.")
 
     st.markdown("#### Sumber data dan peta")
     st.markdown("- Data pendidikan: Satu Data Surabaya / Dinas Pendidikan Kota Surabaya.")
