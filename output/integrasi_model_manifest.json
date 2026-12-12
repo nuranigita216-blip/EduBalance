@@ -1,0 +1,14 @@
+{
+  "app_data_rows": 6375,
+  "districts": 31,
+  "prediction_rows": 8076,
+  "forecast_rows": 678,
+  "clustering_model": "Agglomerative Ward",
+  "clustering_k": 3,
+  "predictive_models": [
+    "Linear Regression",
+    "Random Forest",
+    "XGBoost"
+  ],
+  "forecast_months": 6
+}

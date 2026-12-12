@@ -1,0 +1,10 @@
+model,linkage,k,inertia,silhouette,davies_bouldin,min_cluster_size,cluster_sizes,layak_dipilih
+Agglomerative Ward,ward,2,,0.24704846063136088,1.3623640784194477,5,"[26, 5]",True
+Agglomerative Ward,ward,3,,0.2663071468165188,1.273863666449124,3,"[23, 5, 3]",True
+Agglomerative Ward,ward,4,,0.15365096171407247,1.6452604909003967,3,"[12, 11, 5, 3]",True
+Agglomerative Ward,ward,5,,0.17511748023142976,1.395621246775791,3,"[11, 7, 5, 5, 3]",True
+Agglomerative Ward,ward,6,,0.17922383984713125,1.2053375013345045,1,"[11, 7, 5, 5, 2, 1]",False
+Agglomerative Ward,ward,7,,0.18448938669545878,1.075701224864444,1,"[11, 7, 5, 4, 2, 1, 1]",False
+Agglomerative Ward,ward,8,,0.19109395195300946,0.9772284950193431,1,"[11, 7, 4, 3, 2, 2, 1, 1]",False
+Agglomerative Ward,ward,9,,0.19977316918744095,0.8705979566383274,1,"[11, 7, 3, 3, 2, 2, 1, 1, 1]",False
+Agglomerative Ward,ward,10,,0.2035677232141007,0.830032670213957,1,"[11, 5, 3, 3, 2, 2, 2, 1, 1, 1]",False

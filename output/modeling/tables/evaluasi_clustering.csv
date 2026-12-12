@@ -1,0 +1,2 @@
+model_terpilih,linkage,jumlah_cluster,silhouette,davies_bouldin,ukuran_cluster
+Agglomerative Ward,ward,3,0.2663071468165188,1.2738636664491243,"[23, 5, 3]"

@@ -1,8 +1,8 @@
 {
   "nama_proyek": "EduBalance Surabaya",
   "sumber_data": "data/raw/new-sekolah-murid-guru-dan-rasio-murid-guru-menurut-jenjang-pendidikan-per-kecamatan.csv",
-  "jumlah_baris": 6517,
-  "jumlah_kolom": 12,
+  "jumlah_baris": 6375,
+  "jumlah_kolom": 7,
   "jumlah_kecamatan": 31,
   "periode_awal": "2022-01-01",
   "periode_akhir": "2026-10-01",
@@ -12,6 +12,7 @@
     "sd",
     "smp"
   ],
-  "jumlah_baris_imputasi": 710,
-  "definisi_rasio": "murid / guru; rasio gabungan dihitung dari total murid / total guru"
+  "jumlah_baris_imputasi": 0,
+  "definisi_rasio": "murid / guru; rasio gabungan dihitung dari total murid / total guru",
+  "catatan": "File aplikasi menggunakan observasi aktual hasil pipeline revisi; baris imputasi tidak ditambahkan ke dataset aplikasi."
 }
