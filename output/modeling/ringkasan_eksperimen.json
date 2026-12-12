@@ -1,0 +1,64 @@
+{
+  "project": "EduBalance Surabaya",
+  "dataset_file": "new-sekolah-murid-guru-dan-rasio-murid-guru-menurut-jenjang-pendidikan-per-kecamatan.csv",
+  "periode_data": {
+    "awal": "2022-01-01",
+    "akhir": "2026-10-01"
+  },
+  "jumlah_kecamatan": 31,
+  "jumlah_seri_kecamatan_jenjang": 113,
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "cluster": {
+    "cutoff": "2024-12-01",
+    "model": "Agglomerative Ward",
+    "k": 3,
+    "silhouette": 0.2663071468165188,
+    "davies_bouldin": 1.2738636664491243
+  },
+  "temporal_split": {
+    "train_label_end_validation": "2024-12-01",
+    "validation_origin": [
+      "2025-01-01",
+      "2025-06-01"
+    ],
+    "train_label_end_test": "2025-12-01",
+    "test_origin": [
+      "2026-01-01",
+      "2026-04-01"
+    ]
+  },
+  "tuning": {
+    "n_iter": 3,
+    "seed": 42
+  },
+  "best_models": {
+    "1": "XGBoost",
+    "2": "Random Forest",
+    "3": "Random Forest",
+    "4": "Random Forest",
+    "5": "Random Forest",
+    "6": "XGBoost"
+  },
+  "best_ml_models": {
+    "1": "XGBoost",
+    "2": "Random Forest",
+    "3": "Random Forest",
+    "4": "Random Forest",
+    "5": "Random Forest",
+    "6": "XGBoost"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1"
+  }
+}

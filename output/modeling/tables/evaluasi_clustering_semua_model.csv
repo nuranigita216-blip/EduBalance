@@ -1,0 +1,37 @@
+model,linkage,k,inertia,silhouette,davies_bouldin,min_cluster_size,cluster_sizes,layak_dipilih
+K-Means,Tidak berlaku,2,214.4522501879647,0.21615718639342565,1.7302969647131814,11,"[20, 11]",True
+Agglomerative Ward,ward,2,,0.24704846063136088,1.3623640784194477,5,"[26, 5]",True
+Agglomerative Average,average,2,,0.26899334377947554,1.1044045051499636,2,"[29, 2]",False
+Agglomerative Complete,complete,2,,0.1535026320741392,1.9311183919867685,14,"[17, 14]",True
+K-Means,Tidak berlaku,3,180.55803620036667,0.22824965383440568,1.41622874014418,3,"[19, 9, 3]",True
+Agglomerative Ward,ward,3,,0.2663071468165188,1.273863666449124,3,"[23, 5, 3]",True
+Agglomerative Average,average,3,,0.2705395596805279,1.183288970558493,2,"[24, 5, 2]",False
+Agglomerative Complete,complete,3,,0.14671650898086389,1.8383826540552117,5,"[17, 9, 5]",True
+K-Means,Tidak berlaku,4,154.46953000895786,0.1840805733360074,1.3962213032220632,3,"[13, 8, 7, 3]",True
+Agglomerative Ward,ward,4,,0.15365096171407247,1.6452604909003967,3,"[12, 11, 5, 3]",True
+Agglomerative Average,average,4,,0.2689327419591568,1.1043341571408325,2,"[22, 5, 2, 2]",False
+Agglomerative Complete,complete,4,,0.10954962218084381,1.4972514300006685,1,"[17, 8, 5, 1]",False
+K-Means,Tidak berlaku,5,132.44449408406786,0.20726079716241377,1.2628972239605392,2,"[14, 7, 6, 2, 2]",False
+Agglomerative Ward,ward,5,,0.17511748023142976,1.395621246775791,3,"[11, 7, 5, 5, 3]",True
+Agglomerative Average,average,5,,0.2514729878980757,0.9121960025280084,1,"[22, 4, 2, 2, 1]",False
+Agglomerative Complete,complete,5,,0.14855604722295623,1.3184128111437095,1,"[15, 8, 5, 2, 1]",False
+K-Means,Tidak berlaku,6,117.45788285124479,0.17207635049331274,1.269317236403965,2,"[8, 7, 6, 6, 2, 2]",False
+Agglomerative Ward,ward,6,,0.17922383984713125,1.2053375013345045,1,"[11, 7, 5, 5, 2, 1]",False
+Agglomerative Average,average,6,,0.21943708688590036,0.7976257019755185,1,"[22, 3, 2, 2, 1, 1]",False
+Agglomerative Complete,complete,6,,0.15248488131255863,1.1471409171447007,1,"[15, 8, 4, 2, 1, 1]",False
+K-Means,Tidak berlaku,7,106.69929990312261,0.17547170102535595,1.2175191132498875,1,"[9, 7, 4, 4, 4, 2, 1]",False
+Agglomerative Ward,ward,7,,0.18448938669545878,1.075701224864444,1,"[11, 7, 5, 4, 2, 1, 1]",False
+Agglomerative Average,average,7,,0.1991501563760396,0.6836917322789107,1,"[22, 3, 2, 1, 1, 1, 1]",False
+Agglomerative Complete,complete,7,,0.12882017955125263,1.1792069504573273,1,"[13, 8, 4, 2, 2, 1, 1]",False
+K-Means,Tidak berlaku,8,93.37844069558662,0.17917644360627402,1.0505298662016198,1,"[8, 6, 6, 4, 3, 2, 1, 1]",False
+Agglomerative Ward,ward,8,,0.19109395195300946,0.9772284950193431,1,"[11, 7, 4, 3, 2, 2, 1, 1]",False
+Agglomerative Average,average,8,,0.18814961052230786,0.8441580380697558,1,"[15, 7, 3, 2, 1, 1, 1, 1]",False
+Agglomerative Complete,complete,8,,0.13979185926963258,1.1061386195633909,1,"[13, 5, 4, 3, 2, 2, 1, 1]",False
+K-Means,Tidak berlaku,9,82.66332433934777,0.18903799440286678,0.9581676099918265,1,"[9, 6, 5, 3, 2, 2, 2, 1, 1]",False
+Agglomerative Ward,ward,9,,0.19977316918744095,0.8705979566383274,1,"[11, 7, 3, 3, 2, 2, 1, 1, 1]",False
+Agglomerative Average,average,9,,0.14974483640723563,0.807330758935125,1,"[14, 7, 3, 2, 1, 1, 1, 1, 1]",False
+Agglomerative Complete,complete,9,,0.15177160299772577,0.990554646670915,1,"[13, 5, 3, 3, 2, 2, 1, 1, 1]",False
+K-Means,Tidak berlaku,10,69.45659890312058,0.20995398413717345,0.8767808649742322,1,"[7, 6, 5, 3, 3, 2, 2, 1, 1, 1]",False
+Agglomerative Ward,ward,10,,0.2035677232141007,0.830032670213957,1,"[11, 5, 3, 3, 2, 2, 2, 1, 1, 1]",False
+Agglomerative Average,average,10,,0.1374498503081942,0.7217254636013755,1,"[14, 7, 3, 1, 1, 1, 1, 1, 1, 1]",False
+Agglomerative Complete,complete,10,,0.17510651420018677,0.960905917144761,1,"[8, 5, 5, 3, 3, 2, 2, 1, 1, 1]",False

@@ -1,0 +1,487 @@
+horizon,model,fitur,importance_rel
+1,Linear Regression,sekolah,0.0577595758921702
+1,Linear Regression,murid,0.035472048829569336
+1,Linear Regression,guru,0.020460305481400338
+1,Linear Regression,rasio,0.12994268120968158
+1,Linear Regression,rasio_lag1,0.12258002412801848
+1,Linear Regression,rasio_lag2,0.06177176512974956
+1,Linear Regression,rasio_lag3,0.04605892218494051
+1,Linear Regression,perubahan_rasio,0.020658094193977974
+1,Linear Regression,selisih_murid,0.05473535554721163
+1,Linear Regression,selisih_guru,0.0022267217122671572
+1,Linear Regression,rasio_roll3_mean,0.004346374257484254
+1,Linear Regression,rasio_roll3_std,0.050215346807183495
+1,Linear Regression,rasio_roll6_mean,0.0624492761644016
+1,Linear Regression,rasio_roll6_std,0.04262142931183289
+1,Linear Regression,murid_per_sekolah,0.04991328241951668
+1,Linear Regression,guru_per_sekolah,0.021233458257289457
+1,Linear Regression,fitur_rasio_diisi,0.06503436702611655
+1,Linear Regression,bulan_target,0.001809263517491943
+1,Linear Regression,bulan_sin,0.03494149602595541
+1,Linear Regression,bulan_cos,0.049518642549421094
+1,Linear Regression,jenjang_SD,0.01569452134670006
+1,Linear Regression,jenjang_SMP,0.005817594065877823
+1,Linear Regression,jenjang_MI,0.005222822724671648
+1,Linear Regression,jenjang_MTS,0.018527719597128383
+1,Linear Regression,cluster_0,0.006563613961513913
+1,Linear Regression,cluster_1,0.004330432545430291
+1,Linear Regression,cluster_2,0.010094865112997555
+1,Random Forest,sekolah,0.005347456552201822
+1,Random Forest,murid,0.01384132977312292
+1,Random Forest,guru,0.013758927130602184
+1,Random Forest,rasio,0.04260041341207208
+1,Random Forest,rasio_lag1,0.03141828017204889
+1,Random Forest,rasio_lag2,0.03321608679553337
+1,Random Forest,rasio_lag3,0.009519598353942777
+1,Random Forest,perubahan_rasio,0.05534665112256249
+1,Random Forest,selisih_murid,0.09746032194008544
+1,Random Forest,selisih_guru,0.01600228774475299
+1,Random Forest,rasio_roll3_mean,0.05591377633899248
+1,Random Forest,rasio_roll3_std,0.05560665122075214
+1,Random Forest,rasio_roll6_mean,0.02546540481069475
+1,Random Forest,rasio_roll6_std,0.06509951509182409
+1,Random Forest,murid_per_sekolah,0.011940059457772548
+1,Random Forest,guru_per_sekolah,0.011712980071892316
+1,Random Forest,fitur_rasio_diisi,0.09262577750819347
+1,Random Forest,bulan_target,0.037972330900165475
+1,Random Forest,bulan_sin,0.020501505818225213
+1,Random Forest,bulan_cos,0.2691714420542741
+1,Random Forest,jenjang_SD,0.0047935344989174485
+1,Random Forest,jenjang_SMP,0.022776230553437676
+1,Random Forest,jenjang_MI,0.002948525049028907
+1,Random Forest,jenjang_MTS,0.0030335808073596615
+1,Random Forest,cluster_0,0.0006461409676253205
+1,Random Forest,cluster_1,0.0002618299960148863
+1,Random Forest,cluster_2,0.0010193618579046012
+1,XGBoost,sekolah,0.009610669945839881
+1,XGBoost,murid,0.029664798506136104
+1,XGBoost,guru,0.020787623338627277
+1,XGBoost,rasio,0.030959186045403125
+1,XGBoost,rasio_lag1,0.04802561307953631
+1,XGBoost,rasio_lag2,0.026242787724137767
+1,XGBoost,rasio_lag3,0.016152332039921162
+1,XGBoost,perubahan_rasio,0.034158249372913924
+1,XGBoost,selisih_murid,0.07925561283575913
+1,XGBoost,selisih_guru,0.019511463645280818
+1,XGBoost,rasio_roll3_mean,0.00974722419069251
+1,XGBoost,rasio_roll3_std,0.040442829176584906
+1,XGBoost,rasio_roll6_mean,0.017305976245282278
+1,XGBoost,rasio_roll6_std,0.030132126873419773
+1,XGBoost,murid_per_sekolah,0.012327945191384682
+1,XGBoost,guru_per_sekolah,0.02069121096046522
+1,XGBoost,fitur_rasio_diisi,0.1462298820003754
+1,XGBoost,bulan_target,0.06636928200387678
+1,XGBoost,bulan_sin,0.04211034366482513
+1,XGBoost,bulan_cos,0.22813399749563
+1,XGBoost,jenjang_SD,0.01818510752645785
+1,XGBoost,jenjang_SMP,0.035680574393157465
+1,XGBoost,jenjang_MI,0.004621919368820192
+1,XGBoost,jenjang_MTS,0.010457388406579466
+1,XGBoost,cluster_0,0.0005555391693871408
+1,XGBoost,cluster_1,0.0026403167995057513
+1,XGBoost,cluster_2,0.0
+2,Linear Regression,sekolah,0.04970476708079728
+2,Linear Regression,murid,0.011176904240716098
+2,Linear Regression,guru,0.06139532644125317
+2,Linear Regression,rasio,0.09947720033136549
+2,Linear Regression,rasio_lag1,0.09144519627658446
+2,Linear Regression,rasio_lag2,0.05030749947381146
+2,Linear Regression,rasio_lag3,0.0745716792837284
+2,Linear Regression,perubahan_rasio,0.020481746665052425
+2,Linear Regression,selisih_murid,0.02941609015281575
+2,Linear Regression,selisih_guru,0.005299341078845731
+2,Linear Regression,rasio_roll3_mean,0.039333381546634336
+2,Linear Regression,rasio_roll3_std,0.01466274524215311
+2,Linear Regression,rasio_roll6_mean,0.18097437940928343
+2,Linear Regression,rasio_roll6_std,0.03783291391402523
+2,Linear Regression,murid_per_sekolah,0.04686132663438312
+2,Linear Regression,guru_per_sekolah,0.020492644785388075
+2,Linear Regression,fitur_rasio_diisi,0.022267742122714075
+2,Linear Regression,bulan_target,0.017970602551354586
+2,Linear Regression,bulan_sin,0.039544385750080464
+2,Linear Regression,bulan_cos,0.03629538724377024
+2,Linear Regression,jenjang_SD,0.010561598274756721
+2,Linear Regression,jenjang_SMP,0.007373653750996406
+2,Linear Regression,jenjang_MI,0.007236709568847249
+2,Linear Regression,jenjang_MTS,0.012303754710539374
+2,Linear Regression,cluster_0,0.004190594163160264
+2,Linear Regression,cluster_1,0.002530292816203081
+2,Linear Regression,cluster_2,0.006292136490740086
+2,Random Forest,sekolah,0.008614751693243128
+2,Random Forest,murid,0.017658992707249677
+2,Random Forest,guru,0.024177740438561274
+2,Random Forest,rasio,0.047893407046284774
+2,Random Forest,rasio_lag1,0.046088207127007084
+2,Random Forest,rasio_lag2,0.037774671108161594
+2,Random Forest,rasio_lag3,0.03714677885454934
+2,Random Forest,perubahan_rasio,0.08993797128598005
+2,Random Forest,selisih_murid,0.09805354872282669
+2,Random Forest,selisih_guru,0.007937916294159663
+2,Random Forest,rasio_roll3_mean,0.03940596557838989
+2,Random Forest,rasio_roll3_std,0.034905405480176836
+2,Random Forest,rasio_roll6_mean,0.03607407397581177
+2,Random Forest,rasio_roll6_std,0.058626349804588175
+2,Random Forest,murid_per_sekolah,0.017627851528425314
+2,Random Forest,guru_per_sekolah,0.02206167026575684
+2,Random Forest,fitur_rasio_diisi,0.044341147848185665
+2,Random Forest,bulan_target,0.09105241838806324
+2,Random Forest,bulan_sin,0.08312405529442358
+2,Random Forest,bulan_cos,0.13190101970266593
+2,Random Forest,jenjang_SD,0.004460574825263889
+2,Random Forest,jenjang_SMP,0.012945631295591037
+2,Random Forest,jenjang_MI,0.003460601638088075
+2,Random Forest,jenjang_MTS,0.0021449365786826036
+2,Random Forest,cluster_0,0.0011626224446828278
+2,Random Forest,cluster_1,0.00026127120945235535
+2,Random Forest,cluster_2,0.0011604188637286171
+2,XGBoost,sekolah,0.00760861851221425
+2,XGBoost,murid,0.015891029383980664
+2,XGBoost,guru,0.029594685539050997
+2,XGBoost,rasio,0.02298346093572982
+2,XGBoost,rasio_lag1,0.032372811608529874
+2,XGBoost,rasio_lag2,0.03993467446546902
+2,XGBoost,rasio_lag3,0.05330510338623433
+2,XGBoost,perubahan_rasio,0.04694341736636672
+2,XGBoost,selisih_murid,0.12137830880561776
+2,XGBoost,selisih_guru,0.004921104545961961
+2,XGBoost,rasio_roll3_mean,0.05477856380834089
+2,XGBoost,rasio_roll3_std,0.028648040796838
+2,XGBoost,rasio_roll6_mean,0.00775868904562456
+2,XGBoost,rasio_roll6_std,0.03462557299876093
+2,XGBoost,murid_per_sekolah,0.010662809561740027
+2,XGBoost,guru_per_sekolah,0.05199030308608474
+2,XGBoost,fitur_rasio_diisi,0.12336685396786577
+2,XGBoost,bulan_target,0.06931539980788846
+2,XGBoost,bulan_sin,0.08243220722682348
+2,XGBoost,bulan_cos,0.12017329654149056
+2,XGBoost,jenjang_SD,0.00926626614369724
+2,XGBoost,jenjang_SMP,0.018935470882633545
+2,XGBoost,jenjang_MI,0.006559156218146427
+2,XGBoost,jenjang_MTS,0.006083366307751805
+2,XGBoost,cluster_0,0.00023995949372441236
+2,XGBoost,cluster_1,0.0
+2,XGBoost,cluster_2,0.00023082956343375117
+3,Linear Regression,sekolah,0.053930298676200486
+3,Linear Regression,murid,0.02507774132134012
+3,Linear Regression,guru,0.07858123420031088
+3,Linear Regression,rasio,0.08223083477771444
+3,Linear Regression,rasio_lag1,0.07341790493500344
+3,Linear Regression,rasio_lag2,0.0344126825715321
+3,Linear Regression,rasio_lag3,0.051800265663656114
+3,Linear Regression,perubahan_rasio,0.02400024266765992
+3,Linear Regression,selisih_murid,0.02157418144938174
+3,Linear Regression,selisih_guru,0.002635054430069567
+3,Linear Regression,rasio_roll3_mean,0.054320727034775876
+3,Linear Regression,rasio_roll3_std,0.013013361315456736
+3,Linear Regression,rasio_roll6_mean,0.2087339228718155
+3,Linear Regression,rasio_roll6_std,0.0422685509099021
+3,Linear Regression,murid_per_sekolah,0.0566580072503724
+3,Linear Regression,guru_per_sekolah,0.025017609512648205
+3,Linear Regression,fitur_rasio_diisi,0.021319863056465653
+3,Linear Regression,bulan_target,0.01495091175030693
+3,Linear Regression,bulan_sin,0.02666272292222585
+3,Linear Regression,bulan_cos,0.03721191126375048
+3,Linear Regression,jenjang_SD,0.011406743840026335
+3,Linear Regression,jenjang_SMP,0.00736329739176961
+3,Linear Regression,jenjang_MI,0.0072757921794080315
+3,Linear Regression,jenjang_MTS,0.013203296841150732
+3,Linear Regression,cluster_0,0.004137990791000421
+3,Linear Regression,cluster_1,0.0025518586283523373
+3,Linear Regression,cluster_2,0.006242991747704017
+3,Random Forest,sekolah,0.005002395271512979
+3,Random Forest,murid,0.014705548588519987
+3,Random Forest,guru,0.022115419290741373
+3,Random Forest,rasio,0.1260973706467269
+3,Random Forest,rasio_lag1,0.05546870869321154
+3,Random Forest,rasio_lag2,0.03847617285367063
+3,Random Forest,rasio_lag3,0.013472622845058624
+3,Random Forest,perubahan_rasio,0.05366591914464762
+3,Random Forest,selisih_murid,0.03285191709482245
+3,Random Forest,selisih_guru,0.002453368220138644
+3,Random Forest,rasio_roll3_mean,0.03081597374722914
+3,Random Forest,rasio_roll3_std,0.044937170397281415
+3,Random Forest,rasio_roll6_mean,0.010756631374073105
+3,Random Forest,rasio_roll6_std,0.10406329640038114
+3,Random Forest,murid_per_sekolah,0.010792165013513245
+3,Random Forest,guru_per_sekolah,0.01723841107797614
+3,Random Forest,fitur_rasio_diisi,0.06889955354451946
+3,Random Forest,bulan_target,0.014066163635289456
+3,Random Forest,bulan_sin,0.18830431629147604
+3,Random Forest,bulan_cos,0.10984187445028068
+3,Random Forest,jenjang_SD,0.009704345248819643
+3,Random Forest,jenjang_SMP,0.019641666753943462
+3,Random Forest,jenjang_MI,0.002823182654816192
+3,Random Forest,jenjang_MTS,0.0015599219521039728
+3,Random Forest,cluster_0,0.0012929113292602953
+3,Random Forest,cluster_1,6.115787416339538e-05
+3,Random Forest,cluster_2,0.0008918156058224058
+3,XGBoost,sekolah,0.016953728204921623
+3,XGBoost,murid,0.01045165715002854
+3,XGBoost,guru,0.05066691818645769
+3,XGBoost,rasio,0.039224473567328756
+3,XGBoost,rasio_lag1,0.08808153406289751
+3,XGBoost,rasio_lag2,0.07249077774807229
+3,XGBoost,rasio_lag3,0.020075020259972765
+3,XGBoost,perubahan_rasio,0.04175013830098763
+3,XGBoost,selisih_murid,0.057085332264145895
+3,XGBoost,selisih_guru,0.0044919631884685444
+3,XGBoost,rasio_roll3_mean,0.08831753864152213
+3,XGBoost,rasio_roll3_std,0.02695686415180228
+3,XGBoost,rasio_roll6_mean,0.0102137619866765
+3,XGBoost,rasio_roll6_std,0.03616141710981753
+3,XGBoost,murid_per_sekolah,0.015148089405074689
+3,XGBoost,guru_per_sekolah,0.07144040985170468
+3,XGBoost,fitur_rasio_diisi,0.05567395767973725
+3,XGBoost,bulan_target,0.08426098084107025
+3,XGBoost,bulan_sin,0.08667991601326942
+3,XGBoost,bulan_cos,0.07639487432575628
+3,XGBoost,jenjang_SD,0.009712401268703331
+3,XGBoost,jenjang_SMP,0.01632159862845212
+3,XGBoost,jenjang_MI,0.010270221552159672
+3,XGBoost,jenjang_MTS,0.007992200134730659
+3,XGBoost,cluster_0,0.0031842254762419657
+3,XGBoost,cluster_1,0.0
+3,XGBoost,cluster_2,0.0
+4,Linear Regression,sekolah,0.06262001364864499
+4,Linear Regression,murid,0.03164942966517035
+4,Linear Regression,guru,0.09082492458239284
+4,Linear Regression,rasio,0.11446577002006157
+4,Linear Regression,rasio_lag1,0.10747277860677674
+4,Linear Regression,rasio_lag2,0.02641788587619593
+4,Linear Regression,rasio_lag3,0.006060166969872068
+4,Linear Regression,perubahan_rasio,0.017110539719566855
+4,Linear Regression,selisih_murid,0.025974954856316415
+4,Linear Regression,selisih_guru,0.024390972123204454
+4,Linear Regression,rasio_roll3_mean,0.043343532152559185
+4,Linear Regression,rasio_roll3_std,0.0007216100586003719
+4,Linear Regression,rasio_roll6_mean,0.1734159327897837
+4,Linear Regression,rasio_roll6_std,0.038359713206558
+4,Linear Regression,murid_per_sekolah,0.07594558968234888
+4,Linear Regression,guru_per_sekolah,0.033942120168375854
+4,Linear Regression,fitur_rasio_diisi,0.017389145122590176
+4,Linear Regression,bulan_target,0.0010396348908751855
+4,Linear Regression,bulan_sin,0.006925909051710736
+4,Linear Regression,bulan_cos,0.040200185581218476
+4,Linear Regression,jenjang_SD,0.012979463939125696
+4,Linear Regression,jenjang_SMP,0.008662718911732288
+4,Linear Regression,jenjang_MI,0.007966379313270258
+4,Linear Regression,jenjang_MTS,0.015687012746381002
+4,Linear Regression,cluster_0,0.005179164738972834
+4,Linear Regression,cluster_1,0.0033482636247997976
+4,Linear Regression,cluster_2,0.007906187952895034
+4,Random Forest,sekolah,0.006597866967948934
+4,Random Forest,murid,0.016252155118218807
+4,Random Forest,guru,0.030967701030932476
+4,Random Forest,rasio,0.19418214539242168
+4,Random Forest,rasio_lag1,0.10506366389731844
+4,Random Forest,rasio_lag2,0.03142279642095916
+4,Random Forest,rasio_lag3,0.00946717540790301
+4,Random Forest,perubahan_rasio,0.06570483524878629
+4,Random Forest,selisih_murid,0.05415604218734694
+4,Random Forest,selisih_guru,0.004181885187708137
+4,Random Forest,rasio_roll3_mean,0.02642768535630916
+4,Random Forest,rasio_roll3_std,0.03297461802501775
+4,Random Forest,rasio_roll6_mean,0.018334279410700545
+4,Random Forest,rasio_roll6_std,0.08138346581663812
+4,Random Forest,murid_per_sekolah,0.016201894489642574
+4,Random Forest,guru_per_sekolah,0.03296500788712656
+4,Random Forest,fitur_rasio_diisi,0.032183858746950296
+4,Random Forest,bulan_target,0.10455441795138319
+4,Random Forest,bulan_sin,0.03746247775066444
+4,Random Forest,bulan_cos,0.06934517107771729
+4,Random Forest,jenjang_SD,0.006379519711030825
+4,Random Forest,jenjang_SMP,0.015035521298316605
+4,Random Forest,jenjang_MI,0.004003618157724866
+4,Random Forest,jenjang_MTS,0.0019028257889326587
+4,Random Forest,cluster_0,0.0013036391816938944
+4,Random Forest,cluster_1,0.00025391693132217864
+4,Random Forest,cluster_2,0.0012918155592851622
+4,XGBoost,sekolah,0.005219115358962946
+4,XGBoost,murid,0.008305819623906998
+4,XGBoost,guru,0.05945514456901791
+4,XGBoost,rasio,0.027648875219455745
+4,XGBoost,rasio_lag1,0.15389601735779254
+4,XGBoost,rasio_lag2,0.03616540098587357
+4,XGBoost,rasio_lag3,0.011472080722025737
+4,XGBoost,perubahan_rasio,0.04388013811712949
+4,XGBoost,selisih_murid,0.06218286542881272
+4,XGBoost,selisih_guru,0.013311813455285466
+4,XGBoost,rasio_roll3_mean,0.021385900467120154
+4,XGBoost,rasio_roll3_std,0.02182322346685096
+4,XGBoost,rasio_roll6_mean,0.012195825457520628
+4,XGBoost,rasio_roll6_std,0.03791333325385116
+4,XGBoost,murid_per_sekolah,0.014549183516980682
+4,XGBoost,guru_per_sekolah,0.05132241496920087
+4,XGBoost,fitur_rasio_diisi,0.10793088270977673
+4,XGBoost,bulan_target,0.09873152427684422
+4,XGBoost,bulan_sin,0.056466914161199144
+4,XGBoost,bulan_cos,0.07159936358053859
+4,XGBoost,jenjang_SD,0.01268062355635078
+4,XGBoost,jenjang_SMP,0.037890955435247134
+4,XGBoost,jenjang_MI,0.007201556045919342
+4,XGBoost,jenjang_MTS,0.016196578582689095
+4,XGBoost,cluster_0,0.004648711486895131
+4,XGBoost,cluster_1,0.00013571278990713478
+4,XGBoost,cluster_2,0.005790025404845116
+5,Linear Regression,sekolah,0.0626991737574125
+5,Linear Regression,murid,0.03821160982891224
+5,Linear Regression,guru,0.09799809901404277
+5,Linear Regression,rasio,0.1320178067002652
+5,Linear Regression,rasio_lag1,0.12572939462077692
+5,Linear Regression,rasio_lag2,0.0006757265849829527
+5,Linear Regression,rasio_lag3,0.02025527068622749
+5,Linear Regression,perubahan_rasio,0.014525389848937175
+5,Linear Regression,selisih_murid,0.019600330846215278
+5,Linear Regression,selisih_guru,0.003930084573512949
+5,Linear Regression,rasio_roll3_mean,0.035514799750791255
+5,Linear Regression,rasio_roll3_std,0.004734470410257777
+5,Linear Regression,rasio_roll6_mean,0.15166660806261786
+5,Linear Regression,rasio_roll6_std,0.04317405115969969
+5,Linear Regression,murid_per_sekolah,0.08337605701798033
+5,Linear Regression,guru_per_sekolah,0.03723895251945774
+5,Linear Regression,fitur_rasio_diisi,0.010246462508091471
+5,Linear Regression,bulan_target,0.006843935792498993
+5,Linear Regression,bulan_sin,0.00957878033647623
+5,Linear Regression,bulan_cos,0.037232693004112985
+5,Linear Regression,jenjang_SD,0.014595069085550307
+5,Linear Regression,jenjang_SMP,0.00829569473887417
+5,Linear Regression,jenjang_MI,0.008515690789830882
+5,Linear Regression,jenjang_MTS,0.016496869605694235
+5,Linear Regression,cluster_0,0.005384216588628889
+5,Linear Regression,cluster_1,0.0033391457474879513
+5,Linear Regression,cluster_2,0.008123616420663855
+5,Random Forest,sekolah,0.006519753043085918
+5,Random Forest,murid,0.01610811163906276
+5,Random Forest,guru,0.04668447223668803
+5,Random Forest,rasio,0.22771712717455378
+5,Random Forest,rasio_lag1,0.09603170558936192
+5,Random Forest,rasio_lag2,0.013990833530870717
+5,Random Forest,rasio_lag3,0.012864345876847672
+5,Random Forest,perubahan_rasio,0.04772939913204083
+5,Random Forest,selisih_murid,0.034519535041691564
+5,Random Forest,selisih_guru,0.0026680836001819214
+5,Random Forest,rasio_roll3_mean,0.017825125734271995
+5,Random Forest,rasio_roll3_std,0.0326032408880679
+5,Random Forest,rasio_roll6_mean,0.018708973914708566
+5,Random Forest,rasio_roll6_std,0.10635235973738771
+5,Random Forest,murid_per_sekolah,0.015725756744884214
+5,Random Forest,guru_per_sekolah,0.038220996732346496
+5,Random Forest,fitur_rasio_diisi,0.012484102532102878
+5,Random Forest,bulan_target,0.10214804166040246
+5,Random Forest,bulan_sin,0.016708136776662497
+5,Random Forest,bulan_cos,0.11136362662478669
+5,Random Forest,jenjang_SD,0.004913577142782554
+5,Random Forest,jenjang_SMP,0.009634687488263922
+5,Random Forest,jenjang_MI,0.0037517309050742677
+5,Random Forest,jenjang_MTS,0.0014375977549752573
+5,Random Forest,cluster_0,0.001798204494889698
+5,Random Forest,cluster_1,0.0002378989189118184
+5,Random Forest,cluster_2,0.0012525750850960389
+5,XGBoost,sekolah,0.0028297442635320737
+5,XGBoost,murid,0.018428273601987996
+5,XGBoost,guru,0.07458256226731033
+5,XGBoost,rasio,0.10891502411429783
+5,XGBoost,rasio_lag1,0.07741598083125044
+5,XGBoost,rasio_lag2,0.00471411368649889
+5,XGBoost,rasio_lag3,0.013894630673683978
+5,XGBoost,perubahan_rasio,0.02884950504926688
+5,XGBoost,selisih_murid,0.07262179296066124
+5,XGBoost,selisih_guru,0.0038946897474752165
+5,XGBoost,rasio_roll3_mean,0.009547230840924554
+5,XGBoost,rasio_roll3_std,0.02712521158415011
+5,XGBoost,rasio_roll6_mean,0.015099633569454589
+5,XGBoost,rasio_roll6_std,0.05847504022610396
+5,XGBoost,murid_per_sekolah,0.017970563944264672
+5,XGBoost,guru_per_sekolah,0.06443205511811406
+5,XGBoost,fitur_rasio_diisi,0.05784578281182302
+5,XGBoost,bulan_target,0.11836227095702069
+5,XGBoost,bulan_sin,0.04400733137879892
+5,XGBoost,bulan_cos,0.13191546573442667
+5,XGBoost,jenjang_SD,0.013595892192400389
+5,XGBoost,jenjang_SMP,0.022561567030259782
+5,XGBoost,jenjang_MI,0.01291563741629368
+5,XGBoost,jenjang_MTS,0.0
+5,XGBoost,cluster_0,0.0
+5,XGBoost,cluster_1,0.0
+5,XGBoost,cluster_2,0.0
+6,Linear Regression,sekolah,0.057783868261591737
+6,Linear Regression,murid,0.04663662803103794
+6,Linear Regression,guru,0.10226142103076961
+6,Linear Regression,rasio,0.11556503329984875
+6,Linear Regression,rasio_lag1,0.11066702093641997
+6,Linear Regression,rasio_lag2,0.024977576825032405
+6,Linear Regression,rasio_lag3,0.037367926272343185
+6,Linear Regression,perubahan_rasio,0.014930655586293707
+6,Linear Regression,selisih_murid,0.02107147976985553
+6,Linear Regression,selisih_guru,0.006902511605635617
+6,Linear Regression,rasio_roll3_mean,0.041587360987059556
+6,Linear Regression,rasio_roll3_std,0.0001355835514514281
+6,Linear Regression,rasio_roll6_mean,0.16889667408242384
+6,Linear Regression,rasio_roll6_std,0.04179406543489741
+6,Linear Regression,murid_per_sekolah,0.0776230864029822
+6,Linear Regression,guru_per_sekolah,0.034098952977981115
+6,Linear Regression,fitur_rasio_diisi,0.010765190808094436
+6,Linear Regression,bulan_target,0.0027770973634269544
+6,Linear Regression,bulan_sin,0.009232718912969392
+6,Linear Regression,bulan_cos,0.018580274847404363
+6,Linear Regression,jenjang_SD,0.012966517588262366
+6,Linear Regression,jenjang_SMP,0.007392185446496949
+6,Linear Regression,jenjang_MI,0.007510296847753
+6,Linear Regression,jenjang_MTS,0.0147412026985752
+6,Linear Regression,cluster_0,0.004403256965333331
+6,Linear Regression,cluster_1,0.0027044772815010276
+6,Linear Regression,cluster_2,0.006626936184558967
+6,Random Forest,sekolah,0.006098169675655927
+6,Random Forest,murid,0.013912625716903783
+6,Random Forest,guru,0.023839576371338767
+6,Random Forest,rasio,0.3800398544973245
+6,Random Forest,rasio_lag1,0.01729152812019411
+6,Random Forest,rasio_lag2,0.009735140133270996
+6,Random Forest,rasio_lag3,0.010914234630715097
+6,Random Forest,perubahan_rasio,0.03722740026640972
+6,Random Forest,selisih_murid,0.01859135018999418
+6,Random Forest,selisih_guru,0.002128810097230729
+6,Random Forest,rasio_roll3_mean,0.012032394587580509
+6,Random Forest,rasio_roll3_std,0.02536727276948937
+6,Random Forest,rasio_roll6_mean,0.018110027234057417
+6,Random Forest,rasio_roll6_std,0.11252921634493399
+6,Random Forest,murid_per_sekolah,0.014103303547291937
+6,Random Forest,guru_per_sekolah,0.024805623980371623
+6,Random Forest,fitur_rasio_diisi,0.030440127080125546
+6,Random Forest,bulan_target,0.04188664924546115
+6,Random Forest,bulan_sin,0.003844099695646061
+6,Random Forest,bulan_cos,0.16530981161663152
+6,Random Forest,jenjang_SD,0.008131397015247335
+6,Random Forest,jenjang_SMP,0.01228688312996964
+6,Random Forest,jenjang_MI,0.005764671327969685
+6,Random Forest,jenjang_MTS,0.0014554453482325776
+6,Random Forest,cluster_0,0.002242828427308699
+6,Random Forest,cluster_1,6.0670927771255234e-05
+6,Random Forest,cluster_2,0.0018508880228738824
+6,XGBoost,sekolah,0.1021637178167198
+6,XGBoost,murid,0.012752544217992396
+6,XGBoost,guru,0.024786278767049266
+6,XGBoost,rasio,0.1783344757262071
+6,XGBoost,rasio_lag1,0.014030024500759478
+6,XGBoost,rasio_lag2,0.027211649520771156
+6,XGBoost,rasio_lag3,0.028817825207230426
+6,XGBoost,perubahan_rasio,0.03218842691305931
+6,XGBoost,selisih_murid,0.039846148601661475
+6,XGBoost,selisih_guru,0.008182023705238631
+6,XGBoost,rasio_roll3_mean,0.01626485596769861
+6,XGBoost,rasio_roll3_std,0.028692169301998974
+6,XGBoost,rasio_roll6_mean,0.01792338315906346
+6,XGBoost,rasio_roll6_std,0.06560871792888365
+6,XGBoost,murid_per_sekolah,0.05209859122027656
+6,XGBoost,guru_per_sekolah,0.019641662144560028
+6,XGBoost,fitur_rasio_diisi,0.040024359040121096
+6,XGBoost,bulan_target,0.06883429780773827
+6,XGBoost,bulan_sin,0.021344592933926872
+6,XGBoost,bulan_cos,0.15610990030017616
+6,XGBoost,jenjang_SD,0.004105006371378009
+6,XGBoost,jenjang_SMP,0.02672013657823294
+6,XGBoost,jenjang_MI,0.014319212269256344
+6,XGBoost,jenjang_MTS,0.0
+6,XGBoost,cluster_0,0.0
+6,XGBoost,cluster_1,0.0
+6,XGBoost,cluster_2,0.0
