@@ -1,8 +1,7 @@
 metrik,nilai
-Jumlah cluster terpilih (K),3
-Inertia,128.3385
-Silhouette score,0.195
-Davies-Bouldin index,1.4784
-Jumlah kecamatan,31
-Snapshot data sampai,2024-12-01
-Fitur clustering,"rasio_sd, rasio_smp, rasio_mi, rasio_mts, rasio_gabungan, murid_per_sekolah, cv_rasio"
+Model terpilih,Agglomerative Ward
+Linkage,ward
+Jumlah cluster,3
+Silhouette Score,0.2663071468165188
+Davies-Bouldin Index,1.2738636664491243
+Ukuran cluster,"[23, 5, 3]"
