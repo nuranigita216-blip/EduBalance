@@ -18,9 +18,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-# ============================================================================
 # 1. KONFIGURASI APLIKASI DAN LOKASI FILE
-# ============================================================================
 APP_TITLE = "EduBalance Surabaya"
 APP_VERSION = "1.0.0"
 APP_ROOT = Path(__file__).resolve().parent
@@ -44,9 +42,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ============================================================================
 # 2. FUNGSI UMUM DAN VALIDASI DATA
-# ============================================================================
 def normalize_name(value: Any) -> str:
     """Normalisasi nama kecamatan untuk join nama yang konsisten."""
     if value is None or pd.isna(value):
@@ -176,9 +172,7 @@ def safe_read_optional_csv(path: Path, required: set[str]) -> tuple[pd.DataFrame
     except Exception as error:
         return None, f"File {path.name} gagal dibaca: {error}"
 
-# ============================================================================
 # 3. FILTER SIDEBAR
-# ============================================================================
 def render_sidebar_filters(data: pd.DataFrame) -> dict[str, Any]:
     """Membuat filter jenjang, rentang tanggal, dan kecamatan."""
     with st.sidebar:
@@ -239,9 +233,7 @@ def apply_filters(data: pd.DataFrame, filters: dict[str, Any]) -> pd.DataFrame:
     )
     return data.loc[mask].copy()
 
-# ============================================================================
 # 4. PETA CHOROPLETH KECAMATAN
-# ============================================================================
 def prepare_map_geojson(geojson: dict[str, Any], data_all: pd.DataFrame, map_values: pd.DataFrame) -> tuple[dict[str, Any], int, list[str]]:
     """Join geometri BIG dengan CSV melalui nama WADMKC dan validasi 31/31."""
     features = geojson.get("features", [])
@@ -404,9 +396,7 @@ def render_choropleth(map_path: Path, data_all: pd.DataFrame, map_values: pd.Dat
     except Exception as error:
         st.warning(f"Peta belum dapat ditampilkan: {error}")
 
-# ============================================================================
 # 5. HALAMAN DASHBOARD
-# ============================================================================
 def render_dashboard(filtered: pd.DataFrame, all_data: pd.DataFrame, map_path: Path) -> None:
     st.subheader("Ringkasan kondisi pendidikan")
     latest_date = filtered["tanggal"].max()
@@ -471,9 +461,8 @@ def render_dashboard(filtered: pd.DataFrame, all_data: pd.DataFrame, map_path: P
         f"Kualitas data: {imputed_share:.1f}% baris pada filter aktif ditandai sebagai hasil imputasi/interpolasi."
     )
 
-# ============================================================================
 # 6. HALAMAN ANALISIS DAN EDA
-# ============================================================================
+
 def render_analysis(filtered: pd.DataFrame, all_data: pd.DataFrame, map_path: Path) -> None:
     st.subheader("Analisis eksploratif dan perbandingan kecamatan")
     indicator = st.selectbox(
@@ -620,130 +609,398 @@ def render_analysis(filtered: pd.DataFrame, all_data: pd.DataFrame, map_path: Pa
     latest_values, _ = build_latest_snapshot(filtered)
     render_choropleth(map_path, all_data, latest_values, basemap_choice)
 
-# ============================================================================
-# 7. HALAMAN CLUSTERING — MEMBACA OUTPUT MODEL SHIDQI
-# ============================================================================
+
+# 7. HALAMAN CLUSTERING — HASIL K-MEANS DAN VISUALISASI PCA
 def render_clustering(filtered: pd.DataFrame) -> None:
-    st.subheader("Hasil klasterisasi kecamatan")
-    cluster_data, error = safe_read_optional_csv(CLUSTER_PATH, {"kecamatan", "cluster"})
+    st.subheader("Hasil Klasterisasi Kecamatan")
+
+    # 7.1 Lokasi file hasil clustering dan gambar PCA
+    PCA_IMAGE_PATH = (
+        APP_ROOT
+        / "output"
+        / "figures"
+        / "pca_cluster_kecamatan.png"
+    )
+
+    # Membaca hasil clustering
+    cluster_data, error = safe_read_optional_csv(
+        CLUSTER_PATH,
+        {"kecamatan", "cluster"}
+    )
 
     if error:
         st.error(error)
         return
+
     if cluster_data is None:
         st.info(
-            "Output K-Means belum tersedia di `output/clustering/hasil_clustering.csv`. "
-            "Halaman ini sudah disiapkan dan akan menampilkan hasil aktual setelah file dari anggota pemodelan ditambahkan."
+            "Output K-Means belum tersedia di "
+            "`output/clustering/hasil_clustering.csv`. "
+            "Tambahkan hasil clustering terlebih dahulu."
         )
-        st.markdown("**Kontrak file yang diharapkan**")
+
+        st.markdown("**Format file yang diharapkan:**")
+
         st.code(
             "kecamatan,cluster\n"
-            "...,...\n\n"
-            "Kolom opsional: jenjang,tanggal_snapshot,PC1,PC2",
+            "Asemrowo,1\n"
+            "Benowo,2\n"
+            "Bubutan,0\n\n"
+            "Kolom opsional: jenjang, tanggal_snapshot, PC1, PC2",
             language="text",
         )
-        st.caption("Aplikasi tidak membuat label cluster contoh atau skor evaluasi buatan.")
+
+        st.caption(
+            "Halaman Clustering akan menampilkan hasil aktual "
+            "setelah file hasil K-Means tersedia."
+        )
         return
 
+    # 7.2 Persiapan dan pembersihan hasil clustering
     cluster_data = cluster_data.copy()
-    cluster_data["kecamatan"] = cluster_data["kecamatan"].astype(str).str.strip()
-    cluster_data["cluster"] = cluster_data["cluster"].astype(str).str.strip()
-    if "jenjang" in cluster_data.columns:
-        cluster_data["jenjang"] = cluster_data["jenjang"].astype(str).str.lower().str.strip()
-        levels = filtered["jenjang"].unique().tolist()
-        cluster_data = cluster_data[cluster_data["jenjang"].isin(levels)]
 
+    cluster_data["kecamatan"] = (
+        cluster_data["kecamatan"]
+        .astype(str)
+        .str.strip()
+    )
+
+    cluster_data["cluster"] = (
+        cluster_data["cluster"]
+        .astype(str)
+        .str.strip()
+    )
+
+    # Filter jenjang apabila output clustering memiliki kolom jenjang.
+    if "jenjang" in cluster_data.columns:
+
+        cluster_data["jenjang"] = (
+            cluster_data["jenjang"]
+            .astype(str)
+            .str.lower()
+            .str.strip()
+        )
+
+        levels = filtered["jenjang"].unique().tolist()
+
+        cluster_data = cluster_data[
+            cluster_data["jenjang"].isin(levels)
+        ]
+
+    # Filter snapshot apabila tersedia.
     if "tanggal_snapshot" in cluster_data.columns:
-        cluster_data["tanggal_snapshot"] = pd.to_datetime(cluster_data["tanggal_snapshot"], errors="coerce")
-        available_snapshots = sorted(cluster_data["tanggal_snapshot"].dropna().unique())
+
+        cluster_data["tanggal_snapshot"] = pd.to_datetime(
+            cluster_data["tanggal_snapshot"],
+            errors="coerce"
+        )
+
+        available_snapshots = sorted(
+            cluster_data["tanggal_snapshot"]
+            .dropna()
+            .unique()
+        )
+
         if available_snapshots:
+
             chosen_snapshot = st.selectbox(
                 "Snapshot hasil clustering",
                 available_snapshots,
                 format_func=lambda value: pd.Timestamp(value).strftime("%B %Y"),
             )
-            cluster_data = cluster_data[cluster_data["tanggal_snapshot"] == chosen_snapshot]
+
+            cluster_data = cluster_data[
+                cluster_data["tanggal_snapshot"] == chosen_snapshot
+            ]
 
     cluster_data = cluster_data.drop_duplicates("kecamatan")
+
     if cluster_data.empty:
-        st.warning("Tidak ada hasil cluster untuk kombinasi filter yang dipilih.")
+        st.warning(
+            "Tidak ada hasil cluster untuk kombinasi filter yang dipilih."
+        )
         return
 
-    cluster_data = cluster_data[cluster_data["kecamatan"].isin(filtered["kecamatan"].unique())]
+    # Menyesuaikan dengan filter kecamatan pada sidebar.
+    cluster_data = cluster_data[
+        cluster_data["kecamatan"].isin(
+            filtered["kecamatan"].unique()
+        )
+    ]
+
     if cluster_data.empty:
-        st.warning("Tidak ada kecamatan hasil cluster yang cocok dengan filter kecamatan aktif.")
+        st.warning(
+            "Tidak ada kecamatan hasil cluster yang cocok "
+            "dengan filter kecamatan aktif."
+        )
         return
 
-    available_clusters = sorted(cluster_data["cluster"].dropna().unique().tolist())
+    # 7.3 Filter cluster
+    available_clusters = sorted(
+        cluster_data["cluster"]
+        .dropna()
+        .unique()
+        .tolist()
+    )
+
     chosen_clusters = st.multiselect(
         "Filter cluster",
         options=available_clusters,
         default=available_clusters,
     )
-    cluster_data = cluster_data[cluster_data["cluster"].isin(chosen_clusters)]
+
+    cluster_data = cluster_data[
+        cluster_data["cluster"].isin(chosen_clusters)
+    ]
+
     if cluster_data.empty:
         st.info("Pilih minimal satu cluster untuk ditampilkan.")
         return
 
-    cluster_counts = cluster_data.groupby("cluster", as_index=False).agg(jumlah_kecamatan=("kecamatan", "nunique"))
-    c1, c2 = st.columns(2)
-    c1.metric("Jumlah cluster pada output", format_id(cluster_data["cluster"].nunique()))
-    c2.metric("Kecamatan dengan label", format_id(cluster_data["kecamatan"].nunique()))
+    # 7.4 Ringkasan jumlah cluster
+    cluster_counts = (
+        cluster_data
+        .groupby("cluster", as_index=False)
+        .agg(
+            jumlah_kecamatan=("kecamatan", "nunique")
+        )
+    )
 
+    c1, c2 = st.columns(2)
+
+    c1.metric(
+        "Jumlah cluster",
+        format_id(cluster_data["cluster"].nunique())
+    )
+
+    c2.metric(
+        "Kecamatan dengan label",
+        format_id(cluster_data["kecamatan"].nunique())
+    )
+
+    # Grafik jumlah kecamatan per cluster.
     count_plot = px.bar(
         cluster_counts,
         x="cluster",
         y="jumlah_kecamatan",
         color="cluster",
-        labels={"cluster": "Cluster", "jumlah_kecamatan": "Jumlah kecamatan"},
-        title="Jumlah kecamatan per cluster",
+        text="jumlah_kecamatan",
+        labels={
+            "cluster": "Cluster",
+            "jumlah_kecamatan": "Jumlah kecamatan",
+        },
+        title="Jumlah Kecamatan pada Setiap Cluster",
     )
-    st.plotly_chart(count_plot, use_container_width=True)
 
-    pc1 = next((col for col in ["PC1", "pc1", "PCA1", "pca_1"] if col in cluster_data.columns), None)
-    pc2 = next((col for col in ["PC2", "pc2", "PCA2", "pca_2"] if col in cluster_data.columns), None)
-    if pc1 and pc2:
+    count_plot.update_traces(
+        textposition="outside"
+    )
+
+    count_plot.update_layout(
+        showlegend=False,
+        margin=dict(l=10, r=10, t=55, b=10),
+    )
+
+    st.plotly_chart(
+        count_plot,
+        use_container_width=True
+    )
+
+    # 7.5 Menampilkan gambar hasil PCA dan profil cluster
+    st.subheader("Visualisasi PCA dan Profil Cluster")
+
+    if PCA_IMAGE_PATH.is_file():
+
+        st.image(
+            str(PCA_IMAGE_PATH),
+            caption=(
+                "Hasil clustering K-Means: posisi kecamatan "
+                "pada PCA 2D, pusat cluster terstandardisasi, "
+                "dan distribusi rasio gabungan per cluster."
+            ),
+            use_container_width=True,
+        )
+
+        st.caption(
+            "Visualisasi ini merupakan gambar statis dari "
+            "hasil eksperimen clustering untuk seluruh snapshot. "
+            "Gambar tidak berubah mengikuti filter kecamatan "
+            "dan cluster pada aplikasi."
+        )
+
+    else:
+
+        st.warning(
+            "Gambar PCA belum ditemukan. Pastikan file "
+            "`pca_cluster_kecamatan.png` sudah diunggah ke "
+            "`output/figures/` pada GitHub."
+        )
+
+    # 7.6 Scatter PCA interaktif jika PC1 dan PC2 tersedia
+    pc1 = next(
+        (
+            col for col in [
+                "PC1",
+                "pc1",
+                "PCA1",
+                "pca_1"
+            ]
+            if col in cluster_data.columns
+        ),
+        None
+    )
+
+    pc2 = next(
+        (
+            col for col in [
+                "PC2",
+                "pc2",
+                "PCA2",
+                "pca_2"
+            ]
+            if col in cluster_data.columns
+        ),
+        None
+    )
+
+    if pc1 is not None and pc2 is not None:
+
         scatter = px.scatter(
             cluster_data,
             x=pc1,
             y=pc2,
             color="cluster",
             hover_name="kecamatan",
-            title="Sebaran kecamatan pada proyeksi PCA",
-            labels={pc1: "Komponen utama 1", pc2: "Komponen utama 2"},
+            title="Sebaran Kecamatan pada Proyeksi PCA",
+            labels={
+                pc1: "Komponen Utama 1 (PC1)",
+                pc2: "Komponen Utama 2 (PC2)",
+            },
         )
-        st.plotly_chart(scatter, use_container_width=True)
+
+        scatter.update_traces(
+            marker=dict(size=11, opacity=0.85)
+        )
+
+        scatter.update_layout(
+            margin=dict(l=10, r=10, t=55, b=10),
+        )
+
+        st.plotly_chart(
+            scatter,
+            use_container_width=True
+        )
+
     else:
-        st.info("Kolom PCA1 dan PCA2 tidak tersedia. Scatter PCA dilewati; tabel anggota dan ukuran cluster tetap ditampilkan.")
 
-    # Profil indikator dihitung dari snapshot data aktif dan label cluster yang tersedia.
-    snapshot, _ = build_latest_snapshot(filtered)
-    profile = snapshot.merge(cluster_data[["kecamatan", "cluster"]], on="kecamatan", how="inner")
-    if not profile.empty:
-        profile_table = profile.groupby("cluster", as_index=False).agg(
-            rata_rasio=("rasio", "mean"),
-            rata_murid=("murid", "mean"),
-            rata_guru=("guru", "mean"),
-            rata_sekolah=("sekolah", "mean"),
-            jumlah_kecamatan=("kecamatan", "nunique"),
+        st.info(
+            "Kolom PC1 dan PC2 belum tersedia pada CSV hasil "
+            "clustering. Scatter PCA interaktif dilewati. "
+            "Visualisasi PCA statis dari file PNG tetap "
+            "ditampilkan di atas."
         )
-        st.subheader("Profil indikator pada snapshot filter aktif")
-        st.caption("Profil ini dihitung dari data pendidikan yang sedang difilter, bukan menggantikan profil terstandardisasi yang dihasilkan pipeline K-Means.")
-        st.dataframe(profile_table, use_container_width=True, hide_index=True)
 
-    st.subheader("Daftar anggota cluster")
-    st.dataframe(cluster_data.sort_values(["cluster", "kecamatan"]), use_container_width=True, hide_index=True)
+    # 7.7 Profil indikator setiap cluster
+    snapshot, latest_date = build_latest_snapshot(filtered)
 
-    cluster_metrics, metric_error = safe_read_optional_csv(CLUSTER_METRIC_PATH, {"metrik", "nilai"})
+    profile = snapshot.merge(
+        cluster_data[["kecamatan", "cluster"]],
+        on="kecamatan",
+        how="inner"
+    )
+
+    if not profile.empty:
+
+        profile_table = (
+            profile
+            .groupby("cluster", as_index=False)
+            .agg(
+                rata_rasio=("rasio", "mean"),
+                rata_murid=("murid", "mean"),
+                rata_guru=("guru", "mean"),
+                rata_sekolah=("sekolah", "mean"),
+                jumlah_kecamatan=("kecamatan", "nunique"),
+            )
+        )
+
+        st.subheader("Profil Indikator Setiap Cluster")
+
+        st.caption(
+            f"Profil dihitung berdasarkan snapshot data "
+            f"terbaru pada filter aktif: {latest_date:%B %Y}. "
+            "Nilai merupakan rata-rata indikator kecamatan "
+            "dalam setiap cluster."
+        )
+
+        profile_display = profile_table.rename(
+            columns={
+                "cluster": "Cluster",
+                "rata_rasio": "Rata-rata rasio murid-guru",
+                "rata_murid": "Rata-rata murid",
+                "rata_guru": "Rata-rata guru",
+                "rata_sekolah": "Rata-rata sekolah",
+                "jumlah_kecamatan": "Jumlah kecamatan",
+            }
+        )
+
+        st.dataframe(
+            profile_display.style.format({
+                "Rata-rata rasio murid-guru": "{:.2f}",
+                "Rata-rata murid": "{:,.1f}",
+                "Rata-rata guru": "{:,.1f}",
+                "Rata-rata sekolah": "{:,.1f}",
+            }),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    else:
+
+        st.warning(
+            "Profil indikator tidak dapat dihitung karena "
+            "data snapshot tidak cocok dengan anggota cluster."
+        )
+
+    # 7.8 Tabel anggota cluster
+    st.subheader("Daftar Kecamatan Berdasarkan Cluster")
+
+    st.dataframe(
+        cluster_data.sort_values(
+            ["cluster", "kecamatan"]
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
+
+    # 7.9 Evaluasi clustering
+    cluster_metrics, metric_error = safe_read_optional_csv(
+        CLUSTER_METRIC_PATH,
+        {"metrik", "nilai"}
+    )
+
     if metric_error:
-        st.warning(metric_error)
-    elif cluster_metrics is not None:
-        st.subheader("Evaluasi clustering")
-        st.dataframe(cluster_metrics, use_container_width=True, hide_index=True)
 
-# ============================================================================
+        st.warning(metric_error)
+
+    elif cluster_metrics is not None:
+
+        st.subheader("Evaluasi Model K-Means")
+
+        st.dataframe(
+            cluster_metrics,
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    else:
+
+        st.info(
+            "File evaluasi clustering belum tersedia. "
+            "Letakkan evaluasi_clustering.csv pada "
+            "`output/clustering/` jika ingin menampilkannya."
+        )
+
 # 8. HALAMAN PREDIKSI — MEMBACA OUTPUT MODEL ARYA
-# ============================================================================
 def render_prediction(filtered: pd.DataFrame) -> None:
     st.subheader("Prediksi rasio murid-guru")
     prediction_data, error = safe_read_optional_csv(
@@ -857,9 +1114,7 @@ def render_prediction(filtered: pd.DataFrame) -> None:
         st.subheader("Evaluasi model")
         st.dataframe(evaluation, use_container_width=True, hide_index=True)
 
-# ============================================================================
 # 9. HALAMAN TENTANG
-# ============================================================================
 def render_about(data: pd.DataFrame | None) -> None:
     st.subheader("Tentang EduBalance Surabaya")
     st.markdown(
@@ -893,9 +1148,7 @@ def render_about(data: pd.DataFrame | None) -> None:
 
     st.caption(f"Versi aplikasi {APP_VERSION}")
 
-# ============================================================================
 # 10. ALUR UTAMA DAN NAVIGASI
-# ============================================================================
 st.title("📊 EduBalance Surabaya")
 st.caption("Sistem analisis, pemetaan ketimpangan, dan prediksi rasio murid-guru antar kecamatan.")
 
